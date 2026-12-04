@@ -27,7 +27,6 @@ import me.wiefferink.areashop.interfaces.AreaShopInterface;
 import me.wiefferink.areashop.interfaces.GeneralRegionInterface;
 import me.wiefferink.areashop.interfaces.WorldEditInterface;
 import me.wiefferink.areashop.interfaces.WorldEditSelection;
-import org.apache.commons.lang.exception.ExceptionUtils;
 import org.bukkit.entity.Player;
 
 import java.io.BufferedInputStream;
@@ -135,11 +134,11 @@ public class WorldEditHandler7_beta_4 extends WorldEditInterface {
 			return false;
 		} catch(IOException e) {
 			pluginInterface.getLogger().warning("An error occured while restoring schematic of " + regionInterface.getName() + ", enable debug to see the complete stacktrace");
-			pluginInterface.debugI(ExceptionUtils.getStackTrace(e));
+			pluginInterface.debugI(stackTrace(e));
 			return false;
 		} catch (Exception e) {
 			pluginInterface.getLogger().warning("crashed during restore of " + regionInterface.getName());
-			pluginInterface.debugI(ExceptionUtils.getStackTrace(e));
+			pluginInterface.debugI(stackTrace(e));
 			return false;
 		}
 		editSession.flushSession();
@@ -191,14 +190,20 @@ public class WorldEditHandler7_beta_4 extends WorldEditInterface {
 			writer.write(clipboard);
 		} catch(IOException e) {
 			pluginInterface.getLogger().warning("An error occured while saving schematic of " + regionInterface.getName() + ", enable debug to see the complete stacktrace");
-			pluginInterface.debugI(ExceptionUtils.getStackTrace(e));
+			pluginInterface.debugI(stackTrace(e));
 			return false;
 		} catch (Exception e) {
 			pluginInterface.getLogger().warning("crashed during save of " + regionInterface.getName());
-			pluginInterface.debugI(ExceptionUtils.getStackTrace(e));
+			pluginInterface.debugI(stackTrace(e));
 			return false;
 		}
 		return true;
+	}
+
+	private static String stackTrace(Throwable throwable) {
+		java.io.StringWriter writer = new java.io.StringWriter();
+		throwable.printStackTrace(new java.io.PrintWriter(writer));
+		return writer.toString();
 	}
 }
 
